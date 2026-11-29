@@ -61,8 +61,11 @@ bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel 'pb
 # Open selected URLs
 bind-key -T copy-mode-vi x send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux run-shell -b "cd #{pane_current_path}; open \"{}\" > /dev/null"'
 
+# Start a command line with the selection provided as an argument
+bind-key -T copy-mode-vi ! send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux send-keys " \"{}\"" Escape 0 i'
+
 # Open path in editor
-bind-key -T copy-mode-vi C-o send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux send-keys "$EDITOR \"{}\""'
+bind-key -T copy-mode-vi C-o send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux send-keys "$EDITOR \"{}\"" Enter'
 
 ## Panes
 
