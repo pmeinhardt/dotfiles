@@ -61,8 +61,8 @@ bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel 'pb
 # Search for actionable content in copy-mode, i.e., URLs and coding agent command prompts (enter copy-mode with prefix + [, then hit [ again)
 bind-key -T copy-mode-vi [ send-keys -X search-backward -- 'https?:\/\/[^ ()]+|! .+'
 
-# Start a command line with the selection (similar to vim-vinegar)
-bind-key -T copy-mode-vi . send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux send-keys "{}"'
+# Start a command line with the selection (similar to vim-vinegar), joining lines with spaces
+bind-key -T copy-mode-vi . send-keys -X copy-pipe-and-cancel 'sed -E "s/[[:space:]]+//" | paste -sd " " - | tr -d "\n" | xargs -I {} tmux send-keys "{}"'
 
 # Open selected URLs
 bind-key -T copy-mode-vi x send-keys -X copy-pipe-and-cancel 'xargs -I {} tmux run-shell -b "cd #{pane_current_path}; open \"{}\" > /dev/null"'
