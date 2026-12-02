@@ -3,6 +3,9 @@
 # Improve color handling
 set-option -g default-terminal "$TERM"
 
+# Pass OSC 8 hyperlinks through to the outer terminal (tmux doesn't by default)
+set-option -as terminal-features ",xterm-ghostty:hyperlinks"
+
 # Set terminal title
 set-option -g set-titles on
 
