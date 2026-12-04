@@ -2,6 +2,10 @@ snippet #! "#!/usr/bin/env sh" b
 #!/usr/bin/env ${1:sh}
 endsnippet
 
+snippet "# (?:shellcheck|sc)" "shellcheck-disable" "[vim.eval('diagnostics#shellcheck_codes()')]" rbe
+# shellcheck disable=${1:`!p snip.rv = ','.join(snip.context[0])`}$0
+endsnippet
+
 snippet set "set shell options" b
 set -o errexit
 set -o nounset

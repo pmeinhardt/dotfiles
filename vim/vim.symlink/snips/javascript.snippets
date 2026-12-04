@@ -166,10 +166,20 @@ snippet "/* eslint" "eslint-disable" b
 /* eslint-disable$0 */
 endsnippet
 
-snippet "// eslint" "eslint-disable-next-line" b
-// eslint-disable-next-line$0
+context "vim.eval('diagnostics#codes(\"eslint\", line(\".\") + 1, line(\".\") + 1)')"
+snippet "// eslint" "eslint-disable-next-line" be
+// eslint-disable-next-line ${1:`!p snip.rv = ', '.join(snip.context)`}$0
 endsnippet
 
-snippet "(.*[^\s]+.*)// eslint" "eslint-disable-line" r
-`!p snip.rv = match.group(1)`// eslint-disable-line$0
+context "vim.eval('diagnostics#codes(\"eslint\", line(\".\"), line(\".\"))')"
+snippet "(.*[^\s]+.*)// eslint" "eslint-disable-line" re
+`!p snip.rv = match.group(1)`// eslint-disable-line ${1:`!p snip.rv = ', '.join(snip.context)`}$0
+endsnippet
+
+snippet "// eslint" "eslint (no rule codes)" b
+// eslint$0
+endsnippet
+
+snippet "(.*[^\s]+.*)// eslint" "eslint (no rule codes)" r
+`!p snip.rv = match.group(1)`// eslint$0
 endsnippet

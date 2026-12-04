@@ -42,6 +42,12 @@ Tweak and occasionally run `dots` to keep your environment fresh and up-to-date.
 
 If you would like to install [Homebrew](https://github.com/Homebrew/brew) to an alternative location, e.g. `~/Developer/Homebrew`, do so before running the bootstrap script.
 
+## Vim diagnostic snippets
+
+The `// eslint` snippets populate editable rule lists from ALE diagnostics on the current line or the next line. If no rule codes are available, the trigger is left unchanged instead of disabling every rule. The `# sc` snippet (also available as `# shellcheck`) uses diagnostics from the next command when Neovim 0.12+ has the Tree-sitter `bash` parser installed; otherwise, it uses the next line. Prefer `# sc`: ShellCheck treats the unfinished `# shellcheck` trigger as an invalid directive. If no ShellCheck codes are available, fill in the bare `disable=` directive manually.
+
+The underlying `diagnostics#codes(linter, first_line, last_line)` Vim function accepts an inclusive, 1-based line range and returns distinct codes for diagnostics that start within it. ALE runs asynchronously, so the snippets use its latest cached results, which may be stale while editing.
+
 ## Thanks 🙇
 
 This project is adapted from [Zach Holman](https://github.com/holman)’s neat [dotfiles](https://github.com/holman/dotfiles), trimming down on parts and pulling in pieces from:
