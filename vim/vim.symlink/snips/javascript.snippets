@@ -1,7 +1,7 @@
 # JavaScript
 
 snippet import "import _ from '_'" b
-import $1 from "${2:$1}";
+import $1 from "${2:${1/(^\{?\s*|\s*\}?$)//g}}";
 endsnippet
 
 snippet const "const _ = _" b
