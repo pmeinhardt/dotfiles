@@ -167,9 +167,9 @@ snippet "/* eslint" "eslint-disable" b
 endsnippet
 
 snippet "// eslint" "eslint-disable-next-line" b
-// eslint-disable-next-line$0
+// eslint-disable-next-line`!v trim(' ' . join(diagnostic#codes('eslint', bufnr(''), line('.') + 1), ', '), '', 2)`$0
 endsnippet
 
 snippet "(.*[^\s]+.*)// eslint" "eslint-disable-line" r
-`!p snip.rv = match.group(1)`// eslint-disable-line$0
+`!p snip.rv = match.group(1)`// eslint-disable-line`!v trim(' ' . join(diagnostic#codes('eslint', bufnr(''), line('.')), ', '), '', 2)`$0
 endsnippet

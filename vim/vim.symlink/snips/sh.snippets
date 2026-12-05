@@ -44,3 +44,7 @@ case ${1:word} in
 		;;
 esac
 endsnippet
+
+snippet "^(\s*)# (shell|sh)" "shellcheck-disable" r
+`!p snip.rv = match.group(1)`# shellcheck disable=`!v join(diagnostic#codes('shellcheck', bufnr(''), line('.') + 1), ',') ?? 'all'`$0
+endsnippet
