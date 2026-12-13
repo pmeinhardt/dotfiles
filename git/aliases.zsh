@@ -1,1 +1,1 @@
-alias tig='e +"G log | only"'
+alias tig='e +"G log --decorate | only"'
