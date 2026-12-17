@@ -93,6 +93,7 @@ let &statusline = ' %f%{&modified ? " ●" : ""}%=%l:%c '
 
 set scrolloff=3                     " keep at least 3 lines above/below
 set sidescrolloff=3                 " at least 3 columns left/right (w/ nowrap)
+set nowrap                          " do not wrap lines by default
 
 
 """ Splits
